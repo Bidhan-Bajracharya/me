@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { contact, profile, projects, resume } from '../data/portfolio'
+import { findStackItem, usedIn } from '../lib/stack'
 
 export type CommandContext = {
   args: string[]
@@ -59,6 +60,24 @@ export const COMMANDS: Record<string, Command> = {
   about: { description: 'who i am', run: jump('about') },
   projects: { description: 'things i’ve built', run: jump('projects') },
   experience: { description: 'where i’ve worked', run: jump('experience') },
+  stack: {
+    description: 'what i build with (try: stack python)',
+    run: (ctx) => {
+      if (!ctx.args[0]) return jump('stack')(ctx)
+      const item = findStackItem(ctx.args.join(' '))
+      if (!item) return { output: <p>“{ctx.args.join(' ')}” isn’t in my stack (yet).</p> }
+      const uses = usedIn(item)
+      return said(
+        uses.length ? (
+          <>
+            {item.name}: used in {uses.map((u) => u.label).join(', ')}
+          </>
+        ) : (
+          <>{item.name}: in the toolbox</>
+        ),
+      )
+    },
+  },
   contact: { description: 'say hi', run: jump('contact') },
   resume: {
     description: 'grab my resume',
@@ -119,7 +138,7 @@ export const COMMANDS: Record<string, Command> = {
   ls: {
     description: '',
     hidden: true,
-    run: () => ({ output: <p>about/ projects/ experience/ contact/{resume.visible && ' resume.pdf'}</p> }),
+    run: () => ({ output: <p>about/ projects/ experience/ stack/ contact/{resume.visible && ' resume.pdf'}</p> }),
   },
   cd: {
     description: '',
@@ -127,7 +146,7 @@ export const COMMANDS: Record<string, Command> = {
     run: (ctx) => {
       const dir = (ctx.args[0] ?? '').replace(/[~/.]/g, '')
       if (!dir) return jump('top', 'top')(ctx)
-      return COMMANDS[dir] && ['about', 'projects', 'experience', 'contact'].includes(dir)
+      return COMMANDS[dir] && ['about', 'projects', 'experience', 'stack', 'contact'].includes(dir)
         ? jump(dir)(ctx)
         : { output: <p>cd: no such directory: {ctx.args[0]}</p> }
     },
@@ -170,4 +189,4 @@ export function complete(input: string): string | null {
   return hits.length === 1 ? `${hits[0]} ` : null
 }
 
-export const QUICK_COMMANDS = ['about', 'projects', 'experience', 'contact', ...(resume.visible ? ['resume'] : [])]
+export const QUICK_COMMANDS = ['about', 'projects', 'experience', 'stack', 'contact', ...(resume.visible ? ['resume'] : [])]

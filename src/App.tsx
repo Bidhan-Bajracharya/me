@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import AboutFacts from './components/AboutFacts'
 import AsciiBackground from './components/AsciiBackground'
 import CommandBar from './components/CommandBar'
 import Contact from './components/Contact'
@@ -7,6 +8,7 @@ import Projects from './components/Projects'
 import Section from './components/Section'
 import SkiGame from './components/SkiGame'
 import SkiTeaser from './components/SkiTeaser'
+import Stack from './components/Stack'
 import Terminal from './components/Terminal'
 import Timeline from './components/Timeline'
 import { profile } from './data/portfolio'
@@ -146,6 +148,7 @@ export default function App() {
               <p key={i}>{p}</p>
             ))}
           </div>
+          <AboutFacts />
         </Section>
 
         <Section id="projects" title="projects">
@@ -156,6 +159,10 @@ export default function App() {
           <div className="panel">
             <Timeline />
           </div>
+        </Section>
+
+        <Section id="stack" title="stack">
+          <Stack />
         </Section>
 
         <Section id="contact" title="contact">

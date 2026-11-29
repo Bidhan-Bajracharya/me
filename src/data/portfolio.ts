@@ -12,6 +12,21 @@ export const profile = {
   ],
 }
 
+// Little fact cards under the about text.
+export const facts = {
+  location: {
+    now: { city: 'Bangkok', country: 'Thailand', timeZone: 'Asia/Bangkok' },
+    from: { city: 'Kathmandu', country: 'Nepal' },
+  },
+  // `native` is what the name morphs into on hover.
+  languages: [
+    { name: 'Nepali', native: 'नेपाली', lang: 'ne' },
+    { name: 'English', native: 'hello', lang: 'en' },
+    { name: 'Hindi', native: 'हिन्दी', lang: 'hi' },
+  ],
+  interests: ['Running', 'Photography', 'Art'],
+}
+
 export type Project = {
   slug: string // used by the `open <slug>` terminal command
   name: string
@@ -96,6 +111,52 @@ export const experience: Experience[] = [
       'Collaborated with the team to build and maintain uddum.com, a ticket booking website.',
     ],
     skills: ['Web Development', 'Teamwork'],
+  },
+]
+
+// ── Stack ───────────────────────────────────────────────────
+// Badges in the "stack" section. Hovering one shows where it was used, by matching
+// its name (or `aka`) against project `tech` and experience `skills` above.
+export type StackItem = { name: string; aka?: string[] }
+
+export const stack: { group: string; items: StackItem[] }[] = [
+  {
+    group: 'languages',
+    items: [{ name: 'TypeScript' }, { name: 'JavaScript' }, { name: 'Python' }, { name: 'C#' }],
+  },
+  {
+    group: 'web & backend',
+    items: [
+      { name: 'React' },
+      { name: 'Node.js', aka: ['Node'] },
+      { name: 'Express' },
+      { name: 'FastAPI' },
+      { name: 'Django' },
+      { name: '.NET' },
+      { name: 'REST APIs' },
+    ],
+  },
+  {
+    group: 'ai / ml',
+    items: [
+      { name: 'PyTorch' },
+      { name: 'Hugging Face' },
+      { name: 'OpenCV', aka: ['Computer Vision'] },
+      { name: 'OpenAI API' },
+      { name: 'Gemini API' },
+    ],
+  },
+  {
+    group: 'databases',
+    items: [{ name: 'SQL' }, { name: 'MongoDB' }, { name: 'Neo4j / Cypher', aka: ['Neo4j', 'Cypher'] }],
+  },
+  {
+    group: 'cloud & devops',
+    items: [{ name: 'Docker' }, { name: 'AWS' }, { name: 'Google Cloud', aka: ['GCP'] }, { name: 'GitHub Actions' }],
+  },
+  {
+    group: 'tools',
+    items: [{ name: 'Git' }, { name: 'Postman' }, { name: 'Figma' }, { name: 'Canva' }],
   },
 ]
 

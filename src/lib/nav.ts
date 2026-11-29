@@ -10,7 +10,7 @@ export function goTo(id: string) {
   if (!el) return
   el.scrollIntoView({
     behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-    block: id.startsWith('project-') ? 'center' : 'start',
+    block: id.includes('-') ? 'center' : 'start', // cards & timeline entries centre, sections align top
   })
   el.classList.remove('flash')
   void el.offsetWidth // restart the animation

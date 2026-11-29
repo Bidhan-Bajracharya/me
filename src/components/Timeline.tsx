@@ -61,7 +61,7 @@ export default function Timeline() {
         const isOpen = open.has(i)
         const state = i === active ? 'is-current' : i < active ? 'is-past' : ''
         return (
-          <li key={i} className={`tl-item ${state} ${isOpen ? 'is-open' : ''}`}>
+          <li key={i} id={`exp-${i}`} className={`tl-item ${state} ${isOpen ? 'is-open' : ''}`}>
             <span className="tl-dot" aria-hidden="true" />
             <button className="tl-head" aria-expanded={isOpen} aria-controls={`tl-${i}`} onClick={() => toggle(i)}>
               <span className="tl-period">{x.period}</span>
